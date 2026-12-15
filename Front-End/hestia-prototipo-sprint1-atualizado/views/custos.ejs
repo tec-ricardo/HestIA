@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HestIA — Custos e eficiência</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.ce-page{padding:22px 0 50px;color:#172c49}
+.ce-hero{position:relative;overflow:hidden;background:linear-gradient(120deg,#172c49,#294a70);border-radius:20px;padding:32px;color:#fff;margin-bottom:22px}
+.ce-hero:after{content:"";position:absolute;width:230px;height:230px;border:40px solid rgba(255,255,255,.045);border-radius:50%;right:-85px;top:-115px;pointer-events:none}
+.ce-kicker{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:#f0aa75;font-weight:800;margin:0 0 12px}
+.ce-hero h2{font-size:clamp(24px,3vw,34px);color:#fff;margin:0 0 10px}
+.ce-hero p{color:#dce7f5;line-height:1.7;max-width:750px;margin:0}
+.ce-notice{display:flex;gap:12px;align-items:flex-start;background:#fff8ed;border:1px solid #f0ddbe;border-left:4px solid #d47739;padding:16px 18px;border-radius:12px;margin-bottom:22px;color:#725029;font-size:13px;line-height:1.6}
+.ce-notice strong{display:block;color:#6a421c;margin-bottom:2px}
+.ce-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:22px}
+.ce-card{background:#fff;border:1px solid #dce5ef;border-radius:16px;padding:22px;box-shadow:0 8px 24px rgba(23,44,73,.035);border-top:4px solid #d47739;min-width:0}
+.ce-card:nth-child(2){border-top-color:#4777bc}.ce-card:nth-child(3){border-top-color:#29966a}.ce-card:nth-child(4){border-top-color:#8162b4}
+.ce-card-label{font-size:13px;color:#65768e;font-weight:750}.ce-card strong{display:block;color:#172c49;font-size:clamp(23px,2.4vw,32px);margin:10px 0 8px;overflow-wrap:anywhere}.ce-card p{color:#718199;font-size:12px;line-height:1.5;margin:0}
+.ce-section{background:#fff;border:1px solid #dce5ef;border-radius:18px;padding:25px;margin-bottom:20px;box-shadow:0 10px 28px rgba(23,44,73,.035);min-width:0}
+.ce-section-header{display:flex;align-items:flex-start;justify-content:space-between;gap:15px;margin-bottom:20px;flex-wrap:wrap}
+.ce-section-kicker{color:#d47739;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin:0 0 7px}
+.ce-section h3{font-size:21px;margin:0 0 7px;color:#172c49}.ce-section-header p:last-child{font-size:13px;color:#718199;line-height:1.6;margin:0;max-width:700px}
+.ce-tag{background:#eef3f9;color:#46617d;font-size:11px;font-weight:800;padding:8px 12px;border-radius:99px;white-space:nowrap}
+.ce-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ce-charts .ce-section{margin-bottom:20px}.ce-chart{height:320px;position:relative}.ce-chart canvas{max-width:100%;max-height:100%}
+.ce-chart .chart-empty{display:none;text-align:center;padding:40px 12px;color:#718199;font-size:13px}
+.ce-economy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.ce-economy .ce-card{box-shadow:none;background:#f8fafc;border-top:0;border-left:4px solid #d47739}
+.ce-evolution{display:flex;align-items:flex-start;gap:14px;background:#f7f9fc;border:1px dashed #cdd9e8;padding:20px;border-radius:13px;color:#536b87;font-size:13px;line-height:1.7}
+.ce-evolution strong{display:block;color:#172c49;font-size:15px;margin-bottom:4px}.ce-evolution p{margin:0}
+.ce-table-wrap{overflow-x:auto;border:1px solid #e5ebf3;border-radius:12px}.ce-table{width:100%;min-width:760px;border-collapse:collapse}.ce-table th{background:#f4f7fb;text-align:left;font-size:12px;color:#64758d;padding:15px;font-weight:800}.ce-table td{border-top:1px solid #edf1f6;padding:16px 15px;font-size:13px;color:#273d58}.ce-table tbody tr:hover{background:#f8fbff}
+.ce-footnote{color:#718199;font-size:12px;margin:16px 0 0;line-height:1.6}
+@media(max-width:1050px){.ce-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-charts{grid-template-columns:1fr}}
+@media(max-width:620px){.ce-kpis,.ce-economy{grid-template-columns:1fr}.ce-hero,.ce-section{padding:20px}.ce-chart{height:270px}}
+</style>
+</head>
+<body>
+<div class="app-shell">
+<%- include("menu", { perfil, email, active }) %>
+<main class="main">
+<header class="topbar"><button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button><div><p class="eyebrow">Gestor</p><h1>Custos e eficiência</h1></div></header>
+<div class="ce-page">
+<section class="ce-hero"><p class="ce-kicker">Consumo e FinOps</p><h2>Custos calculados da base original</h2><p>Empresa didática C01 — <%= painel.empresa.company_name %>. Faturas, consumo e orçamento por período e departamento.</p></section>
+<div class="ce-notice"><div><strong>Base sintética fornecida para o projeto</strong>Os valores vêm das tabelas originais, não de números fixos do wireframe. Não são gastos reais da QSoft ou da empresa da sua conta. <% if(painel.simulado){ %>Conversão simulada: R$ <%= numero(painel.cambio) %>/USD; orçamento assumido em BRL. Essas premissas não constam na origem.<% }else{ %>Exibindo apenas lançamentos em <%= painel.moeda %>, sem somar moedas diferentes. Selecione a simulação para comparar com orçamento.<% } %></div></div>
+<section class="ce-section"><form method="get" action="/custos/demonstracao" style="display:flex;gap:16px;flex-wrap:wrap;align-items:end">
+<label>Período<br><select name="mes"><option value="">Todos os meses completos</option><% for(const m of painel.meses){ %><option value="<%= m %>" <%= m===painel.mes?'selected':'' %>><%= m %></option><% } %></select></label>
+<label>Departamento<br><select name="departamento"><option value="">Todos os departamentos de C01</option><% for(const d of painel.opcoesDepartamentos){ %><option value="<%= d.department_id %>" <%= d.department_id===painel.departamento?'selected':'' %>><%= d.department_name %></option><% } %></select></label>
+<label>Moeda e cenário<br><select name="moeda"><% for(const [id,nome] of [['BRL','BRL — sem conversão'],['USD','USD — sem conversão'],['SIMULADO','Simulação em BRL + orçamento']]){ %><option value="<%= id %>" <%= id===painel.moeda?'selected':'' %>><%= nome %></option><% } %></select></label><button type="submit">Aplicar filtros</button></form></section>
+<section class="ce-kpis" aria-label="Indicadores gerais">
+<article class="ce-card"><span class="ce-card-label">Custo observado <%= painel.simulado?'(simulado em BRL)':'' %></span><strong><%= dinheiro(painel.total) %></strong><p><%= numero(painel.faturas) %> lançamentos de faturamento no recorte.</p></article>
+<article class="ce-card"><span class="ce-card-label">Orçamento utilizado</span><strong><%= painel.percentualOrcamento==null?'Não disponível':numero(painel.percentualOrcamento)+'%' %></strong><p>Orçamento: <%= dinheiro(painel.orcamento) %>. A moeda do orçamento é uma premissa da simulação.</p></article>
+<article class="ce-card"><span class="ce-card-label">Eventos de uso</span><strong><%= numero(painel.eventos) %></strong><p><%= numero(painel.requisicoes) %> requisições agregadas; <%= numero(painel.tokens) %> tokens.</p></article>
+<article class="ce-card"><span class="ce-card-label">Sucesso técnico</span><strong><%= painel.sucesso==null?'Não disponível':numero(painel.sucesso)+'%' %></strong><p>Eventos success / eventos observados. Não mede produtividade ou conformidade.</p></article></section>
+<div class="ce-charts"><section class="ce-section"><div class="ce-section-header"><div><p class="ce-section-kicker">Distribuição financeira</p><h3>Custos por departamento</h3><p>Centros de custo vinculados de forma única ao departamento.</p></div></div><div class="ce-chart"><canvas id="graficoCustos" role="img" aria-label="Custos por departamento"></canvas></div></section>
+<section class="ce-section"><div class="ce-section-header"><div><p class="ce-section-kicker">Evolução do consumo</p><h3>Custos e orçamento por mês</h3><p>Faturas mensais completas; não há rateio semanal inventado.</p></div></div><div class="ce-chart"><canvas id="graficoEvolucao" role="img" aria-label="Evolução mensal dos custos e orçamento"></canvas></div></section></div>
+<section class="ce-section"><h3>Análise do consumo financeiro</h3><div class="ce-economy"><article class="ce-card"><span class="ce-card-label">Custo observado por evento</span><strong><%= dinheiro(painel.custoMedioEvento) %></strong><p>Faturamento / eventos do mesmo recorte. Inclui licenças e consumo; não é preço marginal por chamada.</p></article><article class="ce-card"><span class="ce-card-label">Custo sem departamento identificável</span><strong><%= dinheiro(painel.semDepartamento) %></strong><p>Incluído no total e separado das áreas; não redistribuído arbitrariamente.</p></article></div><p class="ce-footnote">Menor gasto não comprova maior eficiência. Economia por RAG, ROI e produtividade exigem suas próprias evidências.</p></section>
+<section class="ce-section"><div class="ce-section-header"><div><p class="ce-section-kicker">Visão detalhada</p><h3>Consumo por departamento</h3></div><span class="ce-tag">Calculado da base sintética</span></div><div class="ce-table-wrap"><table class="ce-table"><thead><tr><th>Departamento</th><th>Eventos</th><th>Requisições</th><th>Sucesso técnico</th><th>Custo observado</th><th>Participação no custo</th></tr></thead><tbody><% for(const d of painel.departamentos){ %><tr><td><%= d.nome %></td><td><%= numero(d.eventos) %></td><td><%= numero(d.requisicoes) %></td><td><%= d.sucesso==null?'Não disponível':numero(d.sucesso)+'%' %></td><td><%= dinheiro(d.custo) %></td><td><%= d.participacao==null?'Não disponível':numero(d.participacao)+'%' %></td></tr><% } %></tbody></table></div></section>
+<section class="ce-section"><h3>Custos por ferramenta</h3><div class="ce-table-wrap"><table class="ce-table"><thead><tr><th>Ferramenta</th><th>Custo observado</th></tr></thead><tbody><% for(const t of painel.porFerramenta){ %><tr><td><%= t.nome %></td><td><%= dinheiro(t.custo) %></td></tr><% } %></tbody></table></div></section>
+<section class="ce-section"><h3>Fontes e limites</h3><p>Faturamento: ai_billing. Orçamento: ai_budgets. Consumo: ai_usage_logs. Vínculos: employees e departments. Catálogo: ai_tools.</p><p class="ce-footnote">A base admite faturas faltantes; total observado não é garantia de faturamento completo. Valores ausentes não viram zero. Consulta histórica usa o cadastro disponível, sem reconstruir transferências de departamento. SHA-256 da origem: <code style="overflow-wrap:anywhere"><%= painel.hash %></code>.</p><p><a href="/maturidade/demonstracao">Ver cálculos de maturidade</a></p></section>
+</div></main></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const painel=<%- jsonSeguro({departamentos:painel.departamentos,evolucao:painel.evolucao,moeda:painel.moedaExibicao,simulado:painel.simulado}) %>;
+if(typeof Chart!=='undefined'){
+const cores=['#d47739','#4777bc','#29966a','#8162b4'];
+new Chart(document.getElementById('graficoCustos'),{type:'bar',data:{labels:painel.departamentos.map(d=>d.nome),datasets:[{label:'Custo observado ('+painel.moeda+')',data:painel.departamentos.map(d=>d.custo),backgroundColor:painel.departamentos.map((_,i)=>cores[i%cores.length])}]},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}},plugins:{legend:{display:false}}}});
+const series=[{label:'Custo observado ('+painel.moeda+')',data:painel.evolucao.map(m=>m.custo),borderColor:'#d47739',tension:.2}];
+if(painel.simulado)series.push({label:'Orçamento com moeda assumida BRL',data:painel.evolucao.map(m=>m.orcamento),borderColor:'#4777bc',borderDash:[6,4]});
+new Chart(document.getElementById('graficoEvolucao'),{type:'line',data:{labels:painel.evolucao.map(m=>m.mes),datasets:series},options:{responsive:true,maintainAspectRatio:false,scales:{y:{beginAtZero:true}}}});
+}
+</script><script src="/app.js"></script></body></html>

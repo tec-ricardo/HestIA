@@ -1,0 +1,15 @@
+<%
+const fatores = recorte.fatores || [];
+const filtrosPainel = {
+    inicio: dados.periodo.inicio, fim: dados.periodo.fim,
+    fonte: 'SINTETICA', snapshot: dados.origem.sha256,
+    departamentoOrigem: departamento, cenario: dados.cenarioDemo?.versao || ''
+};
+%>
+<%- include('painel-maturidade', { painel: {
+    sintetica: true,
+    resultado: { ...recorte, fatores, inicio: dados.periodo.inicio, fim: dados.periodo.fim,
+        naturezaDados: dados.natureza, coberturaPesos: null, versaoCalculo: dados.versao },
+    erro: null, filtros: filtrosPainel, empresa: dados.empresa,
+    departamentos: dados.departamentos, recorte, origem: dados.origem, cenarioDemo: dados.cenarioDemo || null
+} }) %>

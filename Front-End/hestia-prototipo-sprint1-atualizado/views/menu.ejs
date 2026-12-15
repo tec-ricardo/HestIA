@@ -1,0 +1,139 @@
+<% const indicadoresBancoDemo=typeof email!=='undefined' && ['admin.demo@hestia.local','gestor.demo@hestia.local'].includes(email); %>
+<aside class="sidebar" id="sidebar">
+
+    <!-- LOGO HESTIA -->
+    <div class="brand">
+        <div class="brand-mark brand-mark-hestia">
+            <img src="/logo_hestia.png" alt="Logo HestIA" class="logo-hestia">
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <nav class="nav">
+        <a class="nav-link <%= active == 'dashboard' ? 'active' : '' %>" href="/">Visão geral</a>
+
+        <!-- COLABORADOR -->
+        <% if (perfil == "colaborador") { %>
+            <a class="nav-link <%= active == 'utilizacoes' ? 'active' : '' %>" href="/utilizacoes">Utilizações de IA</a>
+            <!-- ASSISTENTE RAG -->
+            <a class="nav-link <%= active == 'assistente-rag' ? 'active' : '' %>" href="/assistente-rag">Assistente HestIA</a>
+            <!-- HESTIA PASS -->
+            <a class="nav-link <%= active == 'passe-hestia' ? 'active' : '' %>" href="/passe-hestia">HestIA Pass</a>
+            <!-- RANKING -->
+            <a class="nav-link <%= active == 'ranking' ? 'active' : '' %>" href="/ranking">Ranking</a>
+            <!-- MICROTREINAMENTOS -->
+            <a class="nav-link <%= active == 'microtreinamentos' ? 'active' : '' %>" href="/microtreinamentos">Microtreinamentos</a>
+            <a class="nav-link <%= active == 'creditos' ? 'active' : '' %>" href="/creditos">AI Credits</a>
+            <a class="nav-link <%= active == 'competencias' ? 'active' : '' %>" href="/competencias">Competências</a>
+            <a class="nav-link <%= active == 'governanca' ? 'active' : '' %>" href="/governanca">Governança</a>
+        <% } %>
+
+        <!-- GESTOR -->
+        <% if (perfil == "gestor") { %>
+            <a class="nav-link <%= active == 'gestao-colaboradores' ? 'active' : '' %>" href="/gestao-colaboradores">Acompanhamento de colaboradores</a>
+            <a class="nav-link <%= active == 'curadoria' ? 'active' : '' %>" href="/curadoria">Curadoria de Respostas</a>
+            <a class="nav-link <%= active == 'maturidade' ? 'active' : '' %>" href="<%= indicadoresBancoDemo ? '/maturidade/resultados?fonte=DEMO' : '/maturidade' %>">AI Maturity Score</a>
+            <a class="nav-link <%= active == 'creditos' ? 'active' : '' %>" href="/creditos">AI Credits</a>
+            <a class="nav-link <%= active == 'governanca' ? 'active' : '' %>" href="/governanca">Governança</a>
+            <!-- GESTÃO DE OCORRÊNCIAS -->
+            <a class="nav-link <%= active == 'ocorrencias' ? 'active' : '' %>" href="/ocorrencias">Gestão de ocorrências</a>
+            <a class="nav-link <%= active == 'mapa-risco' ? 'active' : '' %>" href="<%= indicadoresBancoDemo ? '/mapa-risco?fonte=DEMO' : '/mapa-risco?fonte=OPERACIONAL' %>">Mapa de Risco</a>
+            <a class="nav-link <%= active == 'custos' ? 'active' : '' %>" href="/custos">Custos e eficiência</a>
+        <% } %>
+
+        <!-- ADMINISTRADOR -->
+        <% if (perfil == "administrador") { %>
+            <a class="nav-link <%= active == 'gestao-colaboradores' ? 'active' : '' %>" href="/gestao-colaboradores">Acompanhamento de colaboradores</a>
+            <a class="nav-link <%= active == 'curadoria' ? 'active' : '' %>" href="/curadoria">Curadoria de Respostas</a>
+            <a class="nav-link <%= active == 'maturidade' ? 'active' : '' %>" href="<%= indicadoresBancoDemo ? '/maturidade/resultados?fonte=DEMO' : '/maturidade' %>">AI Maturity Score</a>
+            <a class="nav-link <%= active == 'creditos' ? 'active' : '' %>" href="/creditos">AI Credits</a>
+            <a class="nav-link <%= active == 'competencias' ? 'active' : '' %>" href="/competencias">Competências</a>
+            <a class="nav-link <%= active == 'governanca' ? 'active' : '' %>" href="/governanca">Governança</a>
+            <!-- GESTÃO DE OCORRÊNCIAS -->
+            <a class="nav-link <%= active == 'ocorrencias' ? 'active' : '' %>" href="/ocorrencias">Gestão de ocorrências</a>
+            <a class="nav-link <%= active == 'mapa-risco' ? 'active' : '' %>" href="<%= indicadoresBancoDemo ? '/mapa-risco?fonte=DEMO' : '/mapa-risco?fonte=OPERACIONAL' %>">Mapa de Risco</a>
+            <a class="nav-link <%= active == 'administracao' ? 'active' : '' %>" href="/administracao">Administração</a>
+            <a class="nav-link <%= active == 'configuracoes' ? 'active' : '' %>" href="/configuracoes">Configurações</a>
+        <% } %>
+    </nav>
+
+    <!-- RODAPÉ -->
+    <div class="sidebar-footer">
+        <div class="hestia-profile">
+            <button type="button" class="hestia-profile-button" id="hestiaProfileButton" aria-expanded="false" aria-controls="hestiaProfileMenu">
+                <span class="hestia-profile-avatar"><%= (typeof email !== 'undefined' && email ? String(email) : 'U').charAt(0).toUpperCase() %></span>
+                <span class="hestia-profile-label">Meu perfil</span>
+                <span class="hestia-profile-arrow">⌃</span>
+            </button>
+            <div class="hestia-profile-menu" id="hestiaProfileMenu" hidden>
+                <span class="hestia-profile-caption">Conta conectada</span>
+                <span class="hestia-profile-email"><%= typeof email !== 'undefined' && email ? email : 'E-mail não disponível' %></span>
+                <a href="/sair" class="hestia-profile-logout">Sair e voltar ao login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    (function () {
+        const button = document.getElementById('hestiaProfileButton');
+        const menu = document.getElementById('hestiaProfileMenu');
+        if (!button || !menu) return;
+
+        button.addEventListener('click', function (event) {
+            event.stopPropagation();
+            menu.hidden = !menu.hidden;
+            button.setAttribute('aria-expanded', String(!menu.hidden));
+        });
+
+        document.addEventListener('click', function (event) {
+            if (!event.target.closest('.hestia-profile')) {
+                menu.hidden = true;
+                button.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                menu.hidden = true;
+                button.setAttribute('aria-expanded', 'false');
+            }
+        });
+    })();
+    </script>
+</aside>
+    <% if (perfil === "colaborador" && active !== "assistente-rag") { %>
+    <div class="hestia-mini" id="hestiaMini">
+      <button type="button" class="hestia-mini-toggle" id="hestiaMiniToggle" aria-label="Abrir Assistente HestIA" aria-expanded="false">✦</button>
+      <section class="hestia-mini-window" id="hestiaMiniWindow" hidden aria-label="Assistente HestIA">
+        <header><strong>✦ Assistente HestIA</strong><div><a href="/assistente-rag" title="Abrir assistente completo">↗</a><button type="button" id="hestiaMiniClose" aria-label="Fechar">×</button></div></header>
+        <iframe title="Conversa com Assistente HestIA" loading="lazy" data-src="/assistente-rag?mini=1"></iframe>
+      </section>
+    </div>
+    <style>
+      .hestia-mini{position:fixed;right:24px;bottom:22px;z-index:9999;font-family:inherit}
+      .hestia-mini-toggle{width:60px;height:60px;border:2px solid #f28c37;border-radius:50%;background:#142235;color:#ff9c45;font-size:29px;box-shadow:0 12px 35px #08162750;cursor:pointer}
+      .hestia-mini-window{position:absolute;right:0;bottom:75px;width:min(410px,calc(100vw - 28px));height:min(610px,calc(100dvh - 110px));background:#111b29;border:1px solid #f28c37;border-radius:17px;overflow:hidden;box-shadow:0 24px 65px #07111d80}
+      .hestia-mini-window[hidden]{display:none!important}
+      .hestia-mini-window header{height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 15px;background:#172538;color:#fff}
+      .hestia-mini-window header strong{font-size:14px}
+      .hestia-mini-window header div{display:flex;align-items:center;gap:15px}
+      .hestia-mini-window header a,.hestia-mini-window header button{color:#ff9c45;background:none;border:0;font-size:21px;text-decoration:none;cursor:pointer}
+      .hestia-mini-window iframe{width:100%;height:calc(100% - 52px);border:0;background:#101925}
+      @media(max-width:480px){.hestia-mini{right:12px;bottom:12px}.hestia-mini-window{height:calc(100dvh - 105px)}}
+    </style>
+    <script>
+      (function(){
+        
+const toggle = document.getElementById('hestiaMiniToggle'),
+      win = document.getElementById('hestiaMiniWindow'),
+      close = document.getElementById('hestiaMiniClose'),
+      frame = win ? win.querySelector('iframe') : null;
+
+if (!toggle || !win || !close || !frame) return;
+
+        function setOpen(open){win.hidden=!open;toggle.setAttribute('aria-expanded',String(open));if(open&&!frame.src)frame.src=frame.dataset.src;}
+        toggle.addEventListener('click',()=>setOpen(win.hidden));close.addEventListener('click',()=>setOpen(false));
+        document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+      })();
+    </script>
+    <% } %>
