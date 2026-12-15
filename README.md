@@ -54,7 +54,7 @@ O Compose de desenvolvimento inicia o PostgreSQL, a API, a interface web e o ser
 | Aplicação web | <http://localhost:3000/acesso> |
 | API interativa (Swagger UI) | <http://localhost:8080/swagger-ui/index.html> |
 | Saúde da API | <http://localhost:8080/actuator/health> |
-| Serviço de alertas | <http://localhost:3001> |
+| Saúde do serviço de alertas | <http://localhost:3001/health> |
 
 Se a porta `5432` estiver ocupada, defina `POSTGRES_PORT=5433` em um arquivo `.env` na raiz. A API no Compose continua acessando o banco pela porta interna `5432`.
 
