@@ -9,5 +9,4 @@ public class HestIaApplication {
     public static void main(String[] args) {
         SpringApplication.run(HestIaApplication.class, args);
     }
-
 }

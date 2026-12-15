@@ -9,5 +9,4 @@ class HestIaApplicationTests {
     @Test
     void contextLoads() {
     }
-
 }
